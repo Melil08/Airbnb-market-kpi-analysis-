@@ -1,0 +1,135 @@
+<!--Author: Elilta  -->
+<!--Date: 12/06/2025 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About BridgeCare</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav id="topNav">
+        <a id="brand" href="index.html">
+          <img src="assets/Images/logo-bridgecare.png" alt="BridgeCare logo" />
+          BridgeCare
+        </a>
+
+        <div class="nav-links">
+          <a href="patients.html">Find a provider</a>
+          <a href="providers.html">List your practice</a>
+          <a href="about.html" aria-current="page">About</a>
+
+          <div id="loginDropdown">
+            <button id="loginBtn" type="button">Log in ▾</button>
+            <div id="loginMenu">
+              <h4>Patients</h4>
+              <a href="patient-login.html">Log in</a>
+              <hr />
+              <h4>Providers</h4>
+              <a href="doctorlogin.html">Log in</a>
+            </div>
+          </div>
+
+          <a class="btn btn-ghost" href="Signup.html">Sign up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container about-page page-main">
+  <!-- Short, centered intro box -->
+  <section class="page-card about-intro">
+    <h1>The healthcare system should work for care that fits patient life</h1>
+    <div class="about-divider"></div>
+    <p>
+      BridgeCare was created to answer a question most people struggle with: What can I actually afford for preventive care right now without guessing or being hit with surprise bills? 
+      <p>In today's healthcare system, prices are hidden, insurance tools are confusing, and patients often don't learn the cost of a visit until it's too late. We believe it shouldn't be that way.</p>
+    </p>
+    <p>
+      BridgeCare uses your real life budget your income, bills, insurance, and health needs to show you what a visit should realistically cost. 
+      We help you find providers whose prices and appointment options match that budget. You can compare costs, check networks, and book visits with confidence.
+    </p>
+    <p>
+      We also make things easier for clinics by letting them clearly share their pricing, accepted networks, and preventive services, so they can focus more on care and less on back-and-forth about costs.
+    </p>
+    <p>
+      Our goal is simple: to make preventive healthcare easier to plan for, just like rent, groceries, or anything else that matters.
+    </p>
+  </section>
+
+  <!-- Core values BELOW the main box -->
+  <section class="core-values">
+    <h2>Our core values</h2>
+    <p></p>
+    <div class="values-grid">
+      <article class="value-card value-transparency">
+        <div class="value-icon">T</div>
+        <h3>Transparency</h3>
+      </article>
+      <article class="value-card value-support">
+        <div class="value-icon">S</div>
+        <h3>Support</h3>
+      </article>
+      <article class="value-card value-equity">
+        <div class="value-icon">E</div>
+        <h3>Equity</h3>
+      </article>
+      <article class="value-card value-affordability">
+        <div class="value-icon">A</div>
+        <h3>Affordability</h3>
+      </article>
+    </div>
+  </section>
+</main>
+
+
+  <footer>
+    <div class="contact">
+      <div class="container wrap">
+        <div class="contact-hero">
+          <img src="assets/Images/ContactUs.png" alt="Contact BridgeCare" />
+        </div>
+
+        <div class="block">
+          <h3><strong>Contact Us</strong></h3>
+        </div>
+
+        <div class="block">
+          <span class="label">EMAIL</span>
+          <div><a href="mailto:support@bridgecare.com">support@bridgecare.com</a></div>
+        </div>
+
+        <div class="block">
+          <span class="label">CONTACT</span>
+          <div><a href="tel:+19897081958">(989) 708-1958</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal">
+      <div class="container bar">
+        <span>© 2025 BridgeCare · All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="http://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script>
+    $(function () {
+      $("#loginMenu").hide();
+      $("#loginBtn").on("click", function () {
+        $("#loginMenu").slideToggle(300);
+      });
+      $(document).on("click", function (e) {
+        if (!$(e.target).closest("#loginDropdown").length) {
+          $("#loginMenu").slideUp(200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

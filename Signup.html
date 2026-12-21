@@ -1,0 +1,109 @@
+<!--Author: Elilta Mihreteab -->
+<!--Date: 12/06/2025 -->
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BridgeCare Sign up</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  </head>
+
+<body>
+
+<!-- Solid gradient header -->
+<header class="topbar">
+  <div class="container">
+    <nav id="topNav">
+    <a id="brand" href="index.html">
+      <img src="assets/Images/logo-bridgecare.png" alt="">BridgeCare</a>
+
+      <div class="nav-links">
+        <a href="patients.html">Find a provider</a>
+        <a href="providers.html">List your practice</a>
+        <a href="about.html">About</a>
+
+        <div id="loginDropdown">
+          <button id="loginBtn" type="button">Log in ▾</button>
+          <div id="loginMenu">
+            <h4>Patients</h4>
+            <a href="patient-login.html">Log in</a>
+            <hr />
+            <h4>Providers</h4>
+            <a href="doctorlogin.html">Log in</a>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="Signup.html">Sign up</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow page-main">
+  <!-- Auth card formatted like your screenshot -->
+  <section class="card auth-card">
+    <h1 class="auth-title">Let's get your account set up</h1>
+    <p class="auth-sub">Enter your email address, and we will send you a link to create your account.</p>
+
+    <!-- Sign-up form: email + preferred name -->
+    <form id="signupForm">
+      <label for="suEmail">Email address (required)</label>
+      <input id="suEmail" type="email" placeholder="you@example.com" required>
+
+      <label for="suName">Preferred Name (required)</label>
+      <input id="suName" type="text" placeholder="Your name" required>
+
+      <button class="btn btn-primary auth-cta" type="submit">Submit</button>
+    </form>
+
+    <!-- Switch to login -->
+    <div class="auth-switch">Already have an account? <a href="patient-login.html">Log in</a></div>
+  </section>
+</main>
+
+<!-- New solid Contact Us footer -->
+<footer>
+  <div class="contact">
+    <div class="container wrap">
+      <div class="contact-hero">
+        <img src="assets/Images/ContactUs.png" alt="Contact BridgeCare" />
+      </div>
+
+      <div class="block">
+        <h3>Contact Us</h3>
+      </div>
+
+      <div class="block">
+        <span class="label">EMAIL</span>
+        <div><a href="mailto:support@bridgecare.com">support@bridgecare.com</a></div>
+      </div>
+
+      <div class="block">
+        <span class="label">CONTACT</span>
+        <div><a href="tel:+19897081958">(989) 708-1958</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="legal">
+    <div class="container bar">
+      <span>© 2025 BridgeCare · All rights reserved</span>
+    </div>
+  </div>
+</footer>
+<!-- MODIFIED: login dropdown JS -->
+<script src="http://code.jquery.com/jquery-3.2.1.min.js"></script>
+<script>
+  $(function () {
+    $("#loginMenu").hide();
+    $("#loginBtn").on("click", function () {
+      $("#loginMenu").slideToggle(300);
+    });
+    $(document).on("click", function (e) {
+      if (!$(e.target).closest("#loginDropdown").length) {
+        $("#loginMenu").slideUp(200);
+      }
+    });
+  });
+</script>
+</body>
+</html>

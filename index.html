@@ -1,0 +1,210 @@
+
+<!--Author: Elilta Mihreteab-->
+<!--Date: 12/06/2025 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BridgeCare — Find Affordable Preventive Care</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body class="home">
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="container">
+      <nav id="topNav">
+        <a id="brand" href="index.html">
+          <img src="assets/Images/logo-bridgecare.png" alt="BridgeCare logo" />
+          BridgeCare
+        </a>
+
+        <div class="nav-links">
+          <a href="patients.html">Find a provider</a>
+          <a href="providers.html">List your practice</a>
+          <a href="about.html">About</a>
+
+          <div id="loginDropdown">
+            <button id="loginBtn" type="button">Log in ▾</button>
+            <div id="loginMenu">
+              <h4>Patients</h4>
+              <a href="patient-login.html">Log in</a>
+              <hr />
+              <h4>Providers</h4>
+              <a href="doctorlogin.html">Log in</a>
+            </div>
+          </div>
+
+          <a class="btn btn-ghost" href="Signup.html">Sign up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- HERO (top half of big card) -->
+    <section class="hero">
+      <div class="copy">
+        <h1>Healthcare that finally Makes Sense!</h1>
+        <p>
+          BridgeCare shows you realistic visit costs and connects you to providers
+          whose prices and networks match your situation.
+        </p>
+      </div>
+
+      <div class="media">
+        <img src="assets/Images/hero-consult.jpg" alt="Affordable care options" />
+      </div>
+    </section>
+
+    <!-- HOME CARD (bottom half of big card) -->
+    <section class="home-preview card">
+
+      <!-- Who we serve -->
+      <div class="home-section audience">
+        <header class="section-header">
+          <h2>Who we serve</h2>
+        </header>
+
+        <div class="home-grid home-grid-2">
+          <article class="audience-card">
+            <h3>Patients</h3>
+            <ul>
+              <li>Compare affordable visit prices.</li>
+              <li>Filter by insurance, specialty, and availability.</li>
+              <li>Book with confidence knowing costs upfront.</li>
+            </ul>
+            <a class="btn btn-primary" href="patients.html">Start as a patient</a>
+          </article>
+
+          <article class="audience-card">
+            <h3>Providers</h3>
+            <ul>
+              <li>List transparent pricing for visits.</li>
+              <li>Show accepted networks and services.</li>
+              <li>Reach patients searching by budget.</li>
+            </ul>
+            <a class="btn" href="providers.html">List your practice</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Featured doctors -->
+      <div class="home-section providers">
+        <header class="section-header">
+          <h2>Featured doctors near you</h2>
+        </header>
+
+        <div class="home-grid home-grid-3 provider-grid">
+
+          <article class="provider-card">
+            <div class="provider-top">
+              <div class="provider-photo">MA</div>
+              <div>
+                <h3>Dr. Maya Allen, MD</h3>
+                <p class="provider-meta-line">Primary Care • Washington, DC</p>
+              </div>
+            </div>
+
+            <ul class="provider-tags">
+              <li>$85-$120 per visit</li>
+              <li>Medicaid, CareFirst</li>
+              <li>Virtual &amp; in-person</li>
+            </ul>
+
+            <button class="provider-book-blue">Book online</button>
+          </article>
+
+          <article class="provider-card">
+            <div class="provider-top">
+              <div class="provider-photo">JR</div>
+              <div>
+                <h3>Dr. Jamal Rivera, DO</h3>
+                <p class="provider-meta-line">Internal Medicine • Philadelphia</p>
+              </div>
+            </div>
+
+            <ul class="provider-tags">
+              <li>$95-$140 per visit</li>
+              <li>Independence, Aetna</li>
+              <li>Evening hours</li>
+            </ul>
+
+            <button class="provider-book-blue">Book online</button>
+          </article>
+
+          <article class="provider-card">
+            <div class="provider-top">
+              <div class="provider-photo">SK</div>
+              <div>
+                <h3>Dr. Samira Khan, NP</h3>
+                <p class="provider-meta-line">Primary Care • NYC</p>
+              </div>
+            </div>
+
+            <ul class="provider-tags">
+              <li>$70-$100 per visit</li>
+              <li>Uninsured-friendly pricing</li>
+              <li>Same-week appointments</li>
+            </ul>
+
+            <button class="provider-book-blue">Book online</button>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="contact">
+      <div class="container wrap">
+        <div class="contact-hero">
+          <img src="assets/Images/ContactUs.png" alt="Contact BridgeCare" />
+        </div>
+
+        <div class="block">
+          <h3>Contact Us</h3>
+        </div>
+
+        <div class="block">
+          <span class="label">EMAIL</span>
+          <div><a href="mailto:support@bridgecare.com">support@bridgecare.com</a></div>
+        </div>
+
+        <div class="block">
+          <span class="label">CONTACT</span>
+          <div><a href="tel:+19897081958">(989) 708-1958</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal">
+      <div class="container bar">
+        <span>© 2025 BridgeCare · All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS for login dropdown -->
+  <script src="http://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script>
+    $(function () {
+      $("#loginMenu").hide();
+      $("#loginBtn").on("click", function () {
+        $("#loginMenu").slideToggle(300);
+      });
+      $(document).on("click", function (e) {
+        if (!$(e.target).closest("#loginDropdown").length) {
+          $("#loginMenu").slideUp(200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!--Author: Musu Kiadee-->
+<!--Date: 12/06/2025 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BridgeCare — Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <!--Page Specific Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/Payment.css">  
+</head>
+
+<body class="payment-page">
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="container">
+      <nav id="topNav">
+        <a id="brand" href="index.html">
+          <img src="assets/Images/logo-bridgecare.png" alt="BridgeCare logo" />
+          BridgeCare
+        </a>
+
+        <div class="nav-links">
+          <a href="patients.html">Find a provider</a>
+          <a href="providers.html">List your practice</a>
+          <a href="about.html">About</a>
+
+          <div id="loginDropdown">
+            <button id="loginBtn" type="button">Log in ▾</button>
+            <div id="loginMenu">
+              <h4>Patients</h4>
+              <a href="patient-login.html">Log in</a>
+              <hr />
+              <h4>Providers</h4>
+              <a href="doctorlogin.html">Log in</a>
+            </div>
+          </div>
+
+          <a class="btn btn-ghost" href="Signup.html">Sign up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+    <main class="container page-main">
+    <section class="hero-card hero-single">
+      <div class="copy">
+        <h1>Annual Listing Payment</h1>
+        <p>Secure your practice listing with a simple annual payment. Funds are held until
+           your listing is confirmed.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <p>Listing fee: <strong id="feeLabel">$185.00</strong> per year. This payment will be held until your listing is confirmed.</p>
+
+      <form id="payForm">
+        <!-- billing address block -->
+        <fieldset>
+          <legend>Billing Information</legend>
+
+          <label for="bfname">First name</label>
+          <input id="bfname" type="text" required />
+
+          <label for="blname">Last name</label>
+          <input id="blname" type="text" required />
+
+          <label for="baddr1">Address line 1</label>
+          <input id="baddr1" type="text" required />
+
+          <label for="baddr2">Address line 2 (optional)</label>
+          <input id="baddr2" type="text" />
+
+          <label for="bcity">City</label>
+          <input id="bcity" type="text" required />
+
+          <label for="bstate">State</label>
+          <select id="bstate" required>
+            <option value="">-- Select State --</option>
+            <option value="AL">Alabama</option>
+            <option value="AK">Alaska</option>
+            <option value="AZ">Arizona</option>
+            <option value="AR">Arkansas</option>
+            <option value="CA">California</option>
+            <option value="CO">Colorado</option>
+            <option value="CT">Connecticut</option>
+            <option value="DE">Delaware</option>
+            <option value="DC">District of Columbia</option>
+            <option value="FL">Florida</option>
+            <option value="GA">Georgia</option>
+            <option value="HI">Hawaii</option>
+            <option value="ID">Idaho</option>
+            <option value="IL">Illinois</option>
+            <option value="IN">Indiana</option>
+            <option value="IA">Iowa</option>
+            <option value="KS">Kansas</option>
+            <option value="KY">Kentucky</option>
+            <option value="LA">Louisiana</option>
+            <option value="ME">Maine</option>
+            <option value="MD">Maryland</option>
+            <option value="MA">Massachusetts</option>
+            <option value="MI">Michigan</option>
+            <option value="MN">Minnesota</option>
+            <option value="MS">Mississippi</option>
+            <option value="MO">Missouri</option>
+            <option value="MT">Montana</option>
+            <option value="NE">Nebraska</option>
+            <option value="NV">Nevada</option>
+            <option value="NH">New Hampshire</option>
+            <option value="NJ">New Jersey</option>
+            <option value="NM">New Mexico</option>
+            <option value="NY">New York</option>
+            <option value="NC">North Carolina</option>
+            <option value="ND">North Dakota</option>
+            <option value="OH">Ohio</option>
+            <option value="OK">Oklahoma</option>
+            <option value="OR">Oregon</option>
+            <option value="PA">Pennsylvania</option>
+            <option value="RI">Rhode Island</option>
+            <option value="SC">South Carolina</option>
+            <option value="SD">South Dakota</option>
+            <option value="TN">Tennessee</option>
+            <option value="TX">Texas</option>
+            <option value="UT">Utah</option>
+            <option value="VT">Vermont</option>
+            <option value="VA">Virginia</option>
+            <option value="WA">Washington</option>
+            <option value="WV">West Virginia</option>
+            <option value="WI">Wisconsin</option>
+            <option value="WY">Wyoming</option>
+          </select>
+
+          <label for="bzip">ZIP code</label>
+          <input id="bzip" type="text" pattern="^[0-9]{5}$" placeholder="5 digits" required />
+        </fieldset>
+
+        <!-- bank (ACH) details with hidden input, show buttons, retype checks -->
+        <fieldset>
+          <legend>Bank Details (ACH)</legend>
+
+          <label for="ahFirst">Account holder first name</label>
+          <input id="ahFirst" type="text" required />
+
+          <label for="ahLast">Account holder last name</label>
+          <input id="ahLast" type="text" required />
+
+          <label for="acctNum">Account number</label>
+          <div class="inline-row">
+            <input id="acctNum" type="password" required />
+            <button id="toggleAcct" type="button">Show</button>
+          </div>
+
+          <label for="acctNum2">Re-type account number</label>
+          <div class="inline-row">
+            <input id="acctNum2" type="password" required />
+            <button id="toggleAcct2" type="button">Show</button>
+          </div>
+
+          <label for="routeNum">Routing number</label>
+          <div class="inline-row">
+            <input id="routeNum" type="password" required />
+            <button id="toggleRoute" type="button">Show</button>
+          </div>
+
+          <label for="routeNum2">Re-type routing number</label>
+          <div class="inline-row">
+            <input id="routeNum2" type="password" required />
+            <button id="toggleRoute2" type="button">Show</button>
+          </div>
+        </fieldset>
+
+        <div class="actions actions-inline">
+          <button id="payBtn" type="submit">Confirm $185.00</button>
+          <a class="cancel-link" href="providers.html">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+   <!-- FOOTER -->
+  <footer>
+    <div class="contact">
+      <div class="container wrap">
+        <div class="contact-hero">
+          <img src="assets/Images/ContactUs.png" alt="Contact BridgeCare" />
+        </div>
+
+        <div class="block">
+          <h3>Contact Us</h3>
+        </div>
+
+        <div class="block">
+          <span class="label">EMAIL</span>
+          <div><a href="mailto:support@bridgecare.com">support@bridgecare.com</a></div>
+        </div>
+
+        <div class="block">
+          <span class="label">CONTACT</span>
+          <div><a href="tel:+19897081958">(989)708-1958</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal">
+      <div class="container bar">
+        <!-- MODIFIED: combined & centered copyright -->
+        <span>© 2025 BridgeCare · All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONFIRM  -->
+  <div id="confirmOverlay" class="overlay">
+    <div class="modal">
+      <h3>Confirm payment</h3>
+      <p>Confirm you accept a payment of <strong id="confirmAmount"></strong>.</p>
+      <p>This amount will be taken once your profile is officially listed.</p>
+      <div class="row">
+        <button id="confirmYes" type="button">Confirm</button>
+        <button id="confirmNo" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCEPTED  -->
+  <div id="acceptedOverlay" class="overlay">
+    <div class="modal">
+      <h3>Thank You!</h3>
+      <p>Your payment is being held until we verify your information and confirm your listing.</p>
+      <div class="row">
+        <button id="acceptedOk" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+   <!-- Page-specific scripts -->
+    <script src="http://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/payments.js"></script>
+</body>
+</html>

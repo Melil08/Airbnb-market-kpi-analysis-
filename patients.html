@@ -1,0 +1,207 @@
+<!--Author: Musu Kiadee-->
+<!--Date: 12/06/2025 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BridgeCare — Find a Provider</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Page Specific Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/patients.css">
+</head>
+<body class="patients-page">
+  <!-- HEADER -->
+  <header class="topbar">
+  <div class="container">
+    <nav id="topNav">
+      <a id="brand" href="index.html">
+        <img src="assets/Images/logo-bridgecare.png" alt="BridgeCare logo" />
+        BridgeCare
+      </a>
+
+      <div class="nav-links">
+        <a href="patients.html">Find a provider</a>
+        <a href="providers.html">List your practice</a>
+        <a href="about.html">About</a>  
+
+        <div id="loginDropdown">
+          <button id="loginBtn" type="button">Log in ▾</button>
+          <div id="loginMenu">
+            <h4>Patients</h4>
+            <a href="patient-login.html">Log in</a>
+            <hr />
+            <h4>Providers</h4>
+            <a href="doctorlogin.html">Log in</a>
+          </div>
+        </div>
+
+        <a class="btn-ghost"  href="Signup.html">Sign up</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  <!-- MAIN -->
+  <main class="container page-main">
+    <!-- Hero with family photo -->
+    <section class="hero-card">
+      <div class="copy">
+        <h1>Find Affordable Care Near You</h1>
+        <p>
+          Tell us about your coverage, health needs, and budget so we can match you to
+          providers who fit your life.
+        </p>
+      </div>
+      <div class="media">
+        <img src="assets/Images/happy family.jpg" alt="Happy family enjoying good health" />
+      </div>
+    </section>
+
+    <!-- Two-column layout: left = form, right = recommended providers -->
+    <section class="two-col">
+      <!-- LEFT: patient intake form -->
+      <section class="panel">
+        <h2>Start Your Search</h2>
+
+        <form id="patientForm">
+          <fieldset>
+            <legend>Personal</legend>
+            <label for="pName">Full name</label>
+            <input id="pName" name="pName" type="text" required />
+
+            <label for="pEmail">Email</label>
+            <input id="pEmail" name="pEmail" type="email" required />
+
+            <label for="pZip">ZIP code</label>
+            <input id="pZip" name="pZip" type="text" pattern="^[0-9]{5}$" required />
+          </fieldset>
+
+          <fieldset>
+            <legend>Coverage &amp; Health</legend>
+
+            <label for="pNetwork">Insurance</label>
+            <select id="pNetwork" name="pNetwork" required>
+              <option value=""> Select </option>
+              <option value="uninsured">Uninsured</option>
+              <option value="medicaid">Medicaid</option>
+              <option value="private">Private</option>
+            </select>
+
+            <!-- private insurer list -->
+            <div id="privateBox" style="display:none; margin-top:8px;">
+              <label for="pInsurer">Select your insurer</label>
+              <select id="pInsurer" name="pInsurer">
+                <option value="">Select Insurer</option>
+                <option value="UnitedHealthcare">UnitedHealthcare</option>
+                <option value="Blue Cross Blue Shield">Blue Cross Blue Shield</option>
+                <option value="Aetna">Aetna</option>
+                <option value="Cigna">Cigna</option>
+                <option value="Kaiser Permanente">Kaiser Permanente</option>
+                <option value="Humana">Humana</option>
+                <option value="Anthem">Anthem</option>
+                <option value="Molina Healthcare">Molina Healthcare</option>
+                <option value="Ambetter (Centene)">Ambetter (Centene)</option>
+                <option value="Highmark">Highmark</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <label for="pChronic">Chronic condition?</label>
+            <select id="pChronic" name="pChronic" required>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+
+            <label for="pPreventive">Up to date on preventive care?</label>
+            <select id="pPreventive" name="pPreventive" required>
+              <option value="yes">Yes</option>
+              <option value="sometimes">Sometimes</option>
+              <option value="no">No</option>
+            </select>
+          </fieldset>
+
+          <fieldset>
+            <legend>Budget</legend>
+
+            <label for="pIncome">Yearly income ($)</label>
+            <input id="pIncome" name="pIncome" type="number" min="0" step="100" required />
+
+            <label for="pRent">Monthly rent ($)</label>
+            <input id="pRent" name="pRent" type="number" min="0" step="10" required />
+
+            <label for="pUtilities">Monthly utilities ($)</label>
+            <input id="pUtilities" name="pUtilities" type="number" min="0" step="10" required />
+
+            <label for="pOther">Other monthly expenses ($)</label>
+            <input id="pOther" name="pOther" type="number" min="0" step="10" value="0" />
+          </fieldset>
+
+          <fieldset>
+            <legend>Search keywords (optional)</legend>
+            <label for="pKeywords">Specialty, condition, language, etc.</label>
+            <input id="pKeywords" name="pKeywords" type="text"
+                   placeholder="e.g., primary care, diabetes" />
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" id="findBtn">Get matches</button>
+            <button type="reset">Clear</button>
+          </div>
+
+          <p class="helper">
+            We’ll estimate what you can realistically budget for a visit, and then
+            show providers whose prices fall inside that range.
+          </p>
+        </form>
+      </section>
+
+      <!-- RIGHT: recommended providers list -->
+      <aside class="panel">
+        <h2>Recommended providers</h2>
+        <p>Based on your coverage, budget, and location.</p>
+        <div id="resultsList" class="prov-list">
+          <p>No providers matched your inputs yet.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="contact">
+      <div class="container wrap">
+        <!-- Contact illustration -->
+        <div class="contact-hero">
+          <img src="assets/Images/ContactUs.png" alt="Contact BridgeCare" />
+        </div>
+
+        <div class="block">
+          <h3>Contact Us</h3>
+        </div>
+
+        <div class="block">
+          <span class="label">EMAIL</span>
+          <div><a href="mailto:support@bridgecare.com">support@bridgecare.com</a></div>
+        </div>
+
+        <div class="block">
+          <span class="label">CONTACT</span>
+          <div><a href="tel:+19897081958">(989) 708-1958</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal">
+      <div class="container bar">
+        <span>© 2025 BridgeCare · All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page-specific scripts -->
+  <script src="http://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script src="assets/js/patients.js"></script>
+</body>
+</html>
